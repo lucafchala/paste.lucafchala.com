@@ -74,7 +74,11 @@ jobs:
               if os.path.isfile(os.path.join(d, 'index.html')) and d not in slugs and d not in NOT_PASTES:
                   errs.append(f'orphan page {d}/index.html (not in pastes.json)')
           sm = open('sitemap.xml', encoding='utf-8').read()
-          errs += [f'sitemap.xml lacks /{s}/' for s in slugs if f'/{s}/</loc>' not in sm]
+          for p in pastes:
+              s, fora = p['slug'], bool(p.get('noindex'))
+              if not fora and f'/{s}/</loc>' not in sm: errs.append(f'sitemap.xml lacks /{s}/')
+              if fora and f'/{s}/</loc>' in sm: errs.append(f'sitemap.xml lists /{s}/, which is noindex')
+              if fora and 'name="robots" content="noindex' not in open(f'{s}/index.html', encoding='utf-8').read(): errs.append(f'{s}/index.html lacks its noindex tag')
           if errs: print('\n'.join(errs)); sys.exit(1)
           print(f'{len(slugs)} pastes, pages and sitemap in sync.')
           PY
