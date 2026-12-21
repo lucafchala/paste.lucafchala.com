@@ -9,7 +9,7 @@ Static pastebin, no build step, Cloudflare Pages (push to `main` deploys). Read 
 | `pastes.json` | **dash** (`genPastesJson`) | Source of truth. Hand edits are fine but keep the shape; dash reformats on its next save |
 | `<slug>/index.html` with the `dash:paste-shell` marker | **dash** (`genPasteShell`) | Don't hand-edit. Change the generator in the dash repo, then "regenerar páginas" |
 | `sitemap.xml` | **dash** (`genPasteSitemap`) | Regenerated on every paste save |
-| `cloudspot_deprecation/` | hand-built | Not a paste; the dash never touches pages without the marker. Listed in `NOT_PASTES` in CI. (`nirvana-…/` and `vela_f5-2024/` became generated `type: "links"` shells in paste#10) |
+| `cloudspot_deprecation/` | hand-built | Not a paste; the dash never touches pages without the marker. Listed in `NOT_PASTES` in CI. (`nirvana-…/` and `vela_f5-2024/` became generated `type: "links"` shells in paste#11) |
 | `index.html`, `list.js`, `paste.js`, `paste.css`, `theme.js`, `sw.js`, `_headers`, `_redirects`, `robots.txt` | this repo | Edit here |
 
 Rendering behaviour belongs in `paste.js` / `paste.css`, not in the shells. Types:
@@ -21,7 +21,7 @@ Shells keep every piece of content inside a landmark (`<nav class="controls">`, 
 
 ## Rules
 
-- **CSP is `script-src 'self'`.** No inline `<script>` (except JSON-LD data), no `on*=` attributes. Wire events with `addEventListener`. CI enforces this.
+- **CSP is `script-src 'self'` plus `https://fotos.lucafchala.com`** (the album notice, `destaque.js`; nothing else). No inline `<script>` (except JSON-LD data), no `on*=` attributes. Wire events with `addEventListener`. CI enforces this.
 - **Every `<script>` tag has `data-cfasync="false"`** so Cloudflare Rocket Loader doesn't defer `theme.js`.
 - **Theme/lang:** `theme.js` exposes `window.lfPrefs` (`wire(T)`, `t(key)`, `setLang`, `toggleTheme`, `onLang`). Page scripts register their strings with `lfPrefs.wire({pt:{…}, en:{…}})`. Elements use `data-i18n`, `data-i18n-html`, `data-i18n-attr="attr:key"`, and `data-lang-btn="pt|en"` / `#btn-theme` for the controls. Preferences live in the `lf_theme` / `lf_lang` cookies on `.lucafchala.com`, so every sibling site shares them.
 - **Linkify on raw text, not escaped HTML** (`linkify()` in `paste.js`), so `&` in query strings and trailing punctuation are handled.
