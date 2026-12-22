@@ -44,6 +44,8 @@
         while ((m = LINK_RE.exec(text))) {
             var token = m[0], trail = '';
             if (m[1]) { var t = token.match(/[.,;:!?)\]}]+$/); if (t) { trail = t[0]; token = token.slice(0, -trail.length); } }
+            /* …/Nirvana_(banda): a ")" that closes a "(" inside the URL belongs to it. */
+            while (m[1] && trail[0] === ')' && token.split('(').length > token.split(')').length) { token += ')'; trail = trail.slice(1); }
             out += esc(text.slice(last, m.index));
             if (m[1]) out += '<a href="' + esc(token) + '" target="_blank" rel="noopener noreferrer">' + esc(token) + '</a>';
             else out += '<a href="mailto:' + esc(token) + '">' + esc(token) + '</a>';

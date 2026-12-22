@@ -24,7 +24,7 @@ Shells keep every piece of content inside a landmark (`<nav class="controls">`, 
 - **CSP is `script-src 'self'` plus `https://fotos.lucafchala.com`** (the album notice, `destaque.js`; nothing else). No inline `<script>` (except JSON-LD data), no `on*=` attributes. Wire events with `addEventListener`. CI enforces this.
 - **Every `<script>` tag has `data-cfasync="false"`** so Cloudflare Rocket Loader doesn't defer `theme.js`.
 - **Theme/lang:** `theme.js` exposes `window.lfPrefs` (`wire(T)`, `t(key)`, `setLang`, `toggleTheme`, `onLang`). Page scripts register their strings with `lfPrefs.wire({pt:{…}, en:{…}})`. Elements use `data-i18n`, `data-i18n-html`, `data-i18n-attr="attr:key"`, and `data-lang-btn="pt|en"` / `#btn-theme` for the controls. Preferences live in the `lf_theme` / `lf_lang` cookies on `.lucafchala.com`, so every sibling site shares them.
-- **Linkify on raw text, not escaped HTML** (`linkify()` in `paste.js`), so `&` in query strings and trailing punctuation are handled.
+- **Linkify on raw text, not escaped HTML** (`linkify()` in `paste.js`), so `&` in query strings and trailing punctuation are handled. A `)` that closes a `(` inside the URL stays in the link (`…/Nirvana_(banda)`). The dash preview has its own copy of this function; change both.
 - **The PGP paste must stay complete.** CI verifies the CRC24 and recomputes the fingerprint. The same key lives in keys.lucafchala.com (`pgp.asc`) and proof.lucafchala.com (`pgp.asc`); update all three together.
 - **Service worker:** bump `CACHE` in `sw.js` when the precache list changes. Never cache redirected/opaque/non-2xx responses.
 - **Status monitor:** status.lucafchala.com checks that `/` contains `Paste`, and that `pastes.json` is valid with a non-empty `pastes` array.
