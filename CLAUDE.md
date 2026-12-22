@@ -10,7 +10,7 @@ Static pastebin, no build step, Cloudflare Pages (push to `main` deploys). Read 
 | `<slug>/index.html` with the `dash:paste-shell` marker | **dash** (`genPasteShell`) | Don't hand-edit. Change the generator in the dash repo, then "regenerar páginas" |
 | `sitemap.xml` | **dash** (`genPasteSitemap`) | Regenerated on every paste save |
 | `cloudspot_deprecation/` | hand-built | Not a paste; the dash never touches pages without the marker. Listed in `NOT_PASTES` in CI. (`nirvana-…/` and `vela_f5-2024/` became generated `type: "links"` shells in paste#11) |
-| `index.html`, `list.js`, `paste.js`, `paste.css`, `theme.js`, `sw.js`, `_headers`, `_redirects`, `robots.txt` | this repo | Edit here |
+| `index.html`, `404.html`, `list.js`, `paste.js`, `paste.css`, `theme.js`, `sw.js`, `_headers`, `_redirects`, `robots.txt` | this repo | Edit here |
 
 Rendering behaviour belongs in `paste.js` / `paste.css`, not in the shells. Types:
 - `text`;
