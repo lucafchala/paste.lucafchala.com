@@ -66,6 +66,8 @@ Each paste page is a **thin shell**: its `<title>`, description, Open Graph tags
 | Field | Meaning |
 |---|---|
 | `slug` | URL path and heading (`/<slug>/`) |
+| `title` | Optional. Page title: "<title> · Luca F. Chala"; without it, the slug |
+| `noindex` | Optional. `true` → `robots: noindex` on the page, and it stays out of `sitemap.xml` |
 | `subtitle` | Label on the `.rule` divider |
 | `description` / `description_en` | Index list and `<meta name="description">` (EN falls back to PT) |
 | `lang` | `pt` or `en` — the content's language (`lang` attribute on the content) |
