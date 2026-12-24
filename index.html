@@ -21,7 +21,8 @@
     <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/paste.css">
     <script data-cfasync="false" src="/theme.js"></script>
-    <script data-cfasync="false" src="/list.js" defer></script>
+    <!-- blocking="render": without it an English visitor saw the page in Portuguese first. -->
+    <script data-cfasync="false" src="/list.js" defer blocking="render"></script>
 </head>
 
 <body>
