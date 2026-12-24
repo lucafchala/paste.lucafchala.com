@@ -6,12 +6,14 @@
         pt: {
             skip: 'Pular para o conteúdo', prefs: 'Preferências', theme: 'Alternar tema', rule: 'PASTES',
             tagline: 'textos, snippets e chaves de lucafchala.com', filter_label: 'Filtrar pastes', filter_ph: 'filtrar…',
-            loading: 'carregando…', error: 'Erro ao carregar pastes.', empty: 'Nenhum paste encontrado.', count: 'pastes', of: 'de'
+            loading: 'carregando…', error: 'Erro ao carregar pastes.', empty: 'Nenhum paste encontrado.', count: 'pastes', of: 'de',
+            by: 'Site de', privacy: 'Privacidade'
         },
         en: {
             skip: 'Skip to content', prefs: 'Preferences', theme: 'Toggle theme', rule: 'PASTES',
             tagline: 'texts, snippets and keys from lucafchala.com', filter_label: 'Filter pastes', filter_ph: 'filter…',
-            loading: 'loading…', error: 'Could not load pastes.', empty: 'No pastes found.', count: 'pastes', of: 'of'
+            loading: 'loading…', error: 'Could not load pastes.', empty: 'No pastes found.', count: 'pastes', of: 'of',
+            by: 'Site by', privacy: 'Privacy'
         }
     };
 

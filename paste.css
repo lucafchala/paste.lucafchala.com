@@ -93,6 +93,10 @@ header > .rule { margin: 40px 0 32px; }
 .empty { color: var(--muted); font-size: 12px; padding: 16px 0; }
 
 @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+/* ── Footer (index and every shell) ── */
+.foot { margin-top: 56px; font-size: 12px; color: var(--muted); }
+.foot a { color: var(--accent); text-underline-offset: 3px; }
+
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 @media (max-width: 540px) { body { padding: 28px 18px 52px; } }
 

@@ -13,13 +13,15 @@
             skip: 'Pular para o conteúdo', prefs: 'Preferências', theme: 'Alternar tema', back: '← pastes',
             copy: 'copiar', copied: 'copiado!', copy_failed: 'não foi possível copiar', download: 'baixar .txt', download_key: 'baixar .asc',
             share: 'compartilhar', wrap: 'sem quebra de linha', unwrap: 'quebrar linhas', copy_key: 'copiar chave',
-            not_found: 'Paste não encontrado.', not_found_title: 'Paste não encontrado', not_found_text: 'Este endereço não existe ou foi removido.', not_found_list: 'ver todos os pastes', canonical: 'Página canônica das chaves:'
+            not_found: 'Paste não encontrado.', not_found_title: 'Paste não encontrado', not_found_text: 'Este endereço não existe ou foi removido.', not_found_list: 'ver todos os pastes', canonical: 'Página canônica das chaves:',
+            by: 'Site de', privacy: 'Privacidade'
         },
         en: {
             skip: 'Skip to content', prefs: 'Preferences', theme: 'Toggle theme', back: '← pastes',
             copy: 'copy', copied: 'copied!', copy_failed: 'could not copy', download: 'download .txt', download_key: 'download .asc',
             share: 'share', wrap: 'no line wrap', unwrap: 'wrap lines', copy_key: 'copy key',
-            not_found: 'Paste not found.', not_found_title: 'Paste not found', not_found_text: 'This address doesn\'t exist or was removed.', not_found_list: 'see all pastes', canonical: 'Canonical key page:'
+            not_found: 'Paste not found.', not_found_title: 'Paste not found', not_found_text: 'This address doesn\'t exist or was removed.', not_found_list: 'see all pastes', canonical: 'Canonical key page:',
+            by: 'Site by', privacy: 'Privacy'
         }
     };
     P.wire(T);
