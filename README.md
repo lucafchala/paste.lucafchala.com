@@ -30,8 +30,10 @@ Each paste page is a **thin shell**: its `<title>`, description, Open Graph tags
 - **Data:** `pastes.json` is the source of truth. It's served with `Access-Control-Allow-Origin: *` (the dash and the status monitor read it) and `Cache-Control: max-age=60`.
 - **Scripts:** all external, from `'self'`, with no inline scripts or handlers anywhere (plus fotos' album notice, see the end):
   - `theme.js` — theme + language bootstrap, synchronous in `<head>`, shared across the ecosystem via the `lf_theme` / `lf_lang` cookies;
-  - `paste.js` — paste pages;
-  - `list.js` — the index. Loaded with `blocking="render"` (only works in `<head>`), so an English visitor never sees the Portuguese text first.
+  - `paste.js` — paste pages and the 404;
+  - `list.js` — the index.
+
+  `paste.js` and `list.js` carry `blocking="render"` (it only works in `<head>`): the first paint waits for them, so an English visitor never sees the Portuguese text first and nothing moves afterwards. If the file fails to load, the browser shows the page anyway.
 - **Styles:** `paste.css`, shared by every page. Fonts are self-hosted in `/fonts`.
 - **Service worker** (`sw.js`, cache `paste-v6`): network-first for `pastes.json` and page navigations, so an edit shows up on the next visit; stale-while-revalidate for static assets; never caches redirected or failed responses.
 - **No backend, no env vars, no secrets.**
