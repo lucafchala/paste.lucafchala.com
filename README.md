@@ -29,7 +29,7 @@ Each paste page is a **thin shell**: its `<title>`, description, Open Graph tags
 - **Routing:** folder-based — `camera-gear/index.html` serves `/camera-gear/`. `_redirects` only patches edge cases (the accented alias `/a-máscara` → `/a-mascara`).
 - **Data:** `pastes.json` is the source of truth. It's served with `Access-Control-Allow-Origin: *` (the dash and the status monitor read it) and `Cache-Control: max-age=60`.
 - **Scripts:** all external, from `'self'`, with no inline scripts or handlers anywhere (plus fotos' album notice, see the end):
-  - `theme.js` — theme + language bootstrap, synchronous in `<head>`, shared across the ecosystem via the `lf_theme` / `lf_lang` cookies;
+  - `theme.js` — theme + language bootstrap, synchronous in `<head>`, shared across the ecosystem via the `lf_theme` / `lf_lang` cookies, read again when the page returns without reloading (Back button, a tab left open). Identical copy in keys and pays; tested in keys;
   - `paste.js` — paste pages and the 404;
   - `list.js` — the index.
 
