@@ -75,4 +75,16 @@
         }
     };
     paintThemeColor();
+
+    /* The page can come back to the screen as it was, running none of the above
+       again: the Back button (bfcache), or a tab left open. If the choice changed
+       meanwhile on any *.lucafchala.com page, follow it. Only the cookie counts:
+       it's the copy every site writes. */
+    function follow() {
+        var t = cookie('lf_theme'), l = cookie('lf_lang');
+        if ((t === 'light' || t === 'dark') && t !== P.theme) P.toggleTheme();
+        if ((l === 'pt' || l === 'en') && l !== P.lang) P.setLang(l);
+    }
+    addEventListener('pageshow', function (e) { if (e.persisted) follow(); });
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) follow(); });
 })();
