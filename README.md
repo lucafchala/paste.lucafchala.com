@@ -34,7 +34,7 @@ Each paste page is a **thin shell**: its `<title>`, description, Open Graph tags
   - `list.js` — the index.
 
   `paste.js` and `list.js` carry `blocking="render"` (it only works in `<head>`): the first paint waits for them, so an English visitor never sees the Portuguese text first and nothing moves afterwards. If the file fails to load, the browser shows the page anyway.
-- **Styles:** `paste.css`, shared by every page. Fonts are self-hosted in `/fonts`.
+- **Styles:** `paste.css`, shared by every page. Printed or saved as PDF, a paste comes out black on white in both themes, without the buttons, and long lines wrap. Fonts are self-hosted in `/fonts`.
 - **Service worker** (`sw.js`, cache `paste-v6`): network-first for `pastes.json` and page navigations, so an edit shows up on the next visit; stale-while-revalidate for static assets; never caches redirected or failed responses.
 - **No backend, no env vars, no secrets.**
 
