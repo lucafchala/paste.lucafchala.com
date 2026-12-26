@@ -27,6 +27,7 @@ Shells keep every piece of content inside a landmark (`<nav class="controls">`, 
 - **Full name in every title, and the way back home.** Titles end with `Luca Ferriani Chala`; `<footer class="foot">` links to lucafchala.com with the full name (`rel="author"`) and to the privacy notice. In the shells both come from the dash (`genPasteShell`, `GEN_AUTHOR`); in `index.html` they are here. The strings `by` / `privacy` are in `list.js` and `paste.js`.
 - **Linkify on raw text, not escaped HTML** (`linkify()` in `paste.js`), so `&` in query strings and trailing punctuation are handled. A `)` that closes a `(` inside the URL stays in the link (`…/Nirvana_(banda)`). The dash preview has its own copy of this function; change both.
 - **The PGP paste must stay complete.** CI verifies the CRC24 and recomputes the fingerprint. The same key lives in keys.lucafchala.com (`pgp.asc`) and proof.lucafchala.com (`pgp.asc`); update all three together.
+- **The search field is 16 px on touch screens** (`@media (pointer: coarse)` in `paste.css`): with smaller text, Safari on the iPhone zooms the page in when it is tapped.
 - **Service worker:** bump `CACHE` in `sw.js` when the precache list changes. Never cache redirected/opaque/non-2xx responses.
 - **Status monitor:** status.lucafchala.com checks that `/` contains `Paste`, and that `pastes.json` is valid with a non-empty `pastes` array.
 
