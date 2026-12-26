@@ -78,6 +78,8 @@ header > .rule { margin: 40px 0 32px; }
 /* ── Index ── */
 .tools { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
 .search { flex: 1; min-width: 0; background: var(--ctrl-bg); border: 1px solid var(--border); border-radius: 8px; color: var(--text); font-family: var(--mono); font-size: 13px; padding: 8px 12px; }
+/* iPhone: tapping a field whose text is smaller than 16 px zooms the whole page in, and it stays zoomed. */
+@media (pointer: coarse) { .search { font-size: 16px; } }
 .search::placeholder { color: var(--muted); }
 .search:focus { border-color: var(--accent-dim); }
 .count { font-size: 10px; color: var(--muted); letter-spacing: 0.08em; white-space: nowrap; }
